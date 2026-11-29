@@ -32,12 +32,14 @@ src/
       definition.ts   # 罠の定義、価格、注文状態から発動した罠を求める純粋関数
       messages.ts     # ステージ固有の文言(日英)
       <Stage>.tsx     # 画面コンポーネント
+      <Stage>.stories.tsx  # 各画面のストーリー(Storybook)
       index.ts        # StageModule としてまとめて export
   frame/          # ステージを囲む「ゲーム内ブラウザ」(GameFrame)と、プレイ中のゲーム情報
   services/       # サービスごとの共通デザイン(ヘッダー、テーマなど)
   patterns/       # ダークパターンの ID 一覧。docs/dark-patterns.md と対応
   i18n/           # 共通 UI とダークパターンの名前・解説の辞書(ja.ts が型の正)
 e2e/              # Playwright による通しプレイのテスト
+.storybook/       # Storybook の設定と共通デコレーター(ロケール、ルーター、GameProvider)
 ```
 
 - ルーティング: `/:locale`(ハブ)、`/:locale/stages/:stageId`(ステージ)。`/` はブラウザの言語に応じて振り分ける
@@ -75,3 +77,4 @@ e2e/              # Playwright による通しプレイのテスト
 - 各ステージに Playwright のテストを置き、最低限「被害ゼロでクリアできる」「何もせず進むとすべての罠に引っかかる」「外部へのリクエストや GET 以外のリクエストが発生しない」を確認する。デスクトップとスマホの両方で実行する
 - 採点ロジックは Vitest の単体テストで確認する
 - 日英の辞書でキーが揃っているかは、型チェックで検出する
+- UI ごとのストーリー(Storybook)を、コンポーネントの隣に `*.stories.tsx` として置く。ゲームを最初から進めなくても、各画面を日英・スマホ/デスクトップで単体確認できるようにするため。ステージの画面は、状態(注文内容など)を args で変えられるようにする

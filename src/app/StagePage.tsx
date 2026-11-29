@@ -10,7 +10,7 @@ import { ResultScreen } from './ResultScreen'
 
 type Phase = 'intro' | 'playing' | 'result'
 
-function TaskIntro({ stage, onStart }: { stage: StageModule; onStart: () => void }) {
+export function TaskIntro({ stage, onStart }: { stage: StageModule; onStart: () => void }) {
   const m = useMessages()
   const copy = useLocalized(stage.copy)
 

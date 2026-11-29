@@ -2,7 +2,14 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["**", "!**/dist", "!**/playwright-report", "!**/test-results", "!**/*.md"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/playwright-report",
+      "!**/test-results",
+      "!**/storybook-static",
+      "!**/*.md"
+    ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },

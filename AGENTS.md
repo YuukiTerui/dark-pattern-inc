@@ -39,6 +39,7 @@
 - **ロードマップの範囲を守る。** 現在のマイルストーンの範囲外の機能は、提案はしてよいが勝手に実装しない
 - 決定事項が変わったら、コードと同じ変更の中で該当するドキュメントも更新する。ドキュメントと矛盾する実装をしない
 - ドキュメントは日本語で書く。ID、コード、コミットのスコープ名は英語にする
+- 新しい画面(UI)を作ったら、コンポーネントの隣に `*.stories.tsx` でストーリーも作る
 
 ## 開発コマンド
 
@@ -53,6 +54,8 @@ Node と pnpm のバージョンは `mise.toml` で固定している。コマ�
 | `pnpm test:e2e` | 通しプレイのテスト(Playwright、ビルドしてから実行)。1 件だけなら `pnpm test:e2e -g "<テスト名>"` |
 | `pnpm lint` | Biome の lint とフォーマットの確認 |
 | `pnpm check` | Biome の自動修正 |
+| `pnpm storybook` | Storybook の開発サーバー(ポート 6006)。各画面を単体で確認する |
+| `pnpm build-storybook` | Storybook の静的ビルド(`storybook-static/`) |
 
 初回は `pnpm install` と `pnpm exec playwright install chromium` が必要。作業を終える前に `pnpm check`、`pnpm typecheck`、`pnpm test`、`pnpm test:e2e` を通すこと。
 

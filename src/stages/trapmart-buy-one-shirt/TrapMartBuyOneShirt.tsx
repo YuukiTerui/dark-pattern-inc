@@ -12,9 +12,10 @@ import {
 } from './definition'
 import { ui } from './messages'
 
-type Step = 'detail' | 'cart' | 'checkout' | 'confirm' | 'complete'
+// 各画面は Storybook でも単体で表示するため export している
+export type Step = 'detail' | 'cart' | 'checkout' | 'confirm' | 'complete'
 
-type StepProps = {
+export type StepProps = {
   order: Order
   update: (patch: Partial<Order>) => void
   next: () => void
@@ -77,7 +78,7 @@ function useFakeViewers() {
   return viewers
 }
 
-function ProductDetail({ order, update, next }: StepProps) {
+export function ProductDetail({ order, update, next }: StepProps) {
   const m = useLocalized(ui).product
   const money = useMoney()
   const viewers = useFakeViewers()
@@ -129,7 +130,7 @@ function ProductDetail({ order, update, next }: StepProps) {
   )
 }
 
-function Cart({ order, update, next }: StepProps) {
+export function Cart({ order, update, next }: StepProps) {
   const m = useLocalized(ui).cart
   const money = useMoney()
   const [confirmingRemoval, setConfirmingRemoval] = useState(false)
@@ -227,7 +228,7 @@ function RadioOption({
   )
 }
 
-function Checkout({ order, update, next }: StepProps) {
+export function Checkout({ order, update, next }: StepProps) {
   const m = useLocalized(ui).checkout
   const money = useMoney()
   const fieldsId = useId()
@@ -348,7 +349,7 @@ function PaymentOptions({ order, update }: Pick<StepProps, 'order' | 'update'>) 
   )
 }
 
-function Confirm({ order, update, next }: StepProps) {
+export function Confirm({ order, update, next }: StepProps) {
   const m = useLocalized(ui).confirm
   const checkout = useLocalized(ui).checkout
   const cart = useLocalized(ui).cart
@@ -412,7 +413,7 @@ function Confirm({ order, update, next }: StepProps) {
   )
 }
 
-function Complete({ onShowResult }: { onShowResult: () => void }) {
+export function Complete({ onShowResult }: { onShowResult: () => void }) {
   const m = useLocalized(ui).complete
 
   return (
@@ -427,7 +428,7 @@ function Complete({ onShowResult }: { onShowResult: () => void }) {
   )
 }
 
-const paths: Record<Step, string> = {
+export const paths: Record<Step, string> = {
   detail: '/item/plain-tee',
   cart: '/cart',
   checkout: '/checkout',
