@@ -6,7 +6,7 @@
 
 **Dark Pattern Inc.** — 架空の悪徳企業のサービスに隠れたダークパターンをかいくぐり、日常のタスクを達成する風刺コメディのブラウザゲーム(日英同時)。
 
-現在は **M0(企画)** の段階で、まだコードはない。進捗は [docs/roadmap.md](docs/roadmap.md) を参照。
+現在は **M1(プロトタイプ)** の段階。進捗は [docs/roadmap.md](docs/roadmap.md) を参照。
 
 ## ドキュメント
 
@@ -42,4 +42,18 @@
 
 ## 開発コマンド
 
-M1 でプロジェクトをセットアップした時点で、ここに追記する。
+Node と pnpm のバージョンは `mise.toml` で固定している。コマンドは `mise exec --` を付けて実行する(mise が有効なシェルなら不要)。
+
+| コマンド | 内容 |
+|---|---|
+| `pnpm dev` | 開発サーバー |
+| `pnpm build` | 型チェック + 本番ビルド(`dist/`) |
+| `pnpm typecheck` | 型チェックのみ |
+| `pnpm test` | ユニットテスト(Vitest)。1 ファイルだけなら `pnpm test src/engine/scoring.test.ts` |
+| `pnpm test:e2e` | 通しプレイのテスト(Playwright、ビルドしてから実行)。1 件だけなら `pnpm test:e2e -g "<テスト名>"` |
+| `pnpm lint` | Biome の lint とフォーマットの確認 |
+| `pnpm check` | Biome の自動修正 |
+
+初回は `pnpm install` と `pnpm exec playwright install chromium` が必要。作業を終える前に `pnpm check`、`pnpm typecheck`、`pnpm test`、`pnpm test:e2e` を通すこと。
+
+設計(ステージの追加方法、エンジンとの境界)は [docs/architecture.md](docs/architecture.md) を参照。
