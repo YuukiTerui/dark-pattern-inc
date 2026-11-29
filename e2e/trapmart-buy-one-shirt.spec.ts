@@ -28,11 +28,12 @@ test('すべての罠を回避すると、被害ゼロで達成になる', async
   await page.getByRole('button', { name: '注文を確定する' }).click()
   await page.getByRole('button', { name: '結果を見る' }).click()
 
-  await expect(page.getByRole('heading', { name: 'ミッション達成', exact: true })).toBeVisible()
-  await expect(page.getByText('ご請求はありません。')).toBeVisible()
-  await expect(page.getByRole('heading', { name: '引っかかったダークパターン' })).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: '回避したダークパターン' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'あなたを焦らせていた演出' })).toBeVisible()
+  await expect(page.getByText('ミッション達成', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '要注意顧客' })).toBeVisible()
+  await expect(page.getByText('6 個の罠のうち 0 個に引っかかりました')).toBeVisible()
+  await expect(page.getByText('ご請求はありません。', { exact: false })).toBeVisible()
+  await expect(page.getByRole('img', { name: '回避した' })).toHaveCount(6)
+  await expect(page.getByRole('img', { name: '引っかかった' })).toHaveCount(0)
 })
 
 test('何も考えずに進むと、すべての罠に引っかかって「達成したつもり」になる', async ({ page }) => {
@@ -44,11 +45,20 @@ test('何も考えずに進むと、すべての罠に引っかかって「達�
   await page.getByRole('button', { name: '注文を確定する' }).click()
   await page.getByRole('button', { name: '結果を見る' }).click()
 
-  await expect(page.getByRole('heading', { name: 'ミッション達成……したつもり' })).toBeVisible()
-  await expect(page.getByText('D', { exact: true })).toBeVisible()
+  await expect(page.getByText('ミッション達成……したつもり')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'VIP 会員' })).toBeVisible()
+  await expect(page.getByText('6 個の罠のうち 6 個に引っかかりました')).toBeVisible()
   // 2 枚目 990 + 保険 480 + お急ぎ便 600 + Forever 年額 23,760 + 手数料 330
-  await expect(page.getByText('¥26,160')).toBeVisible()
-  await expect(page.getByText('週 7 通')).toBeVisible()
+  await expect(page.getByText('¥26,160').first()).toBeVisible()
+  await expect(page.getByText('+ TrapMart メールマガジン 週 7 通')).toBeVisible()
+
+  // 解説は最初は閉じていて、行をタップすると開く
+  const explanation = page.getByText('二重否定などで、選択の意味を逆に取らせる手口', {
+    exact: false,
+  })
+  await expect(explanation).toBeHidden()
+  await page.getByText('TrapMart メールマガジン', { exact: true }).last().click()
+  await expect(explanation).toBeVisible()
 })
 
 test('もう一度プレイすると、注文内容が初期状態に戻る', async ({ page }) => {
@@ -60,7 +70,7 @@ test('もう一度プレイすると、注文内容が初期状態に戻る', as
   await page.getByRole('button', { name: '注文を確定する' }).click()
   await page.getByRole('button', { name: '結果を見る' }).click()
 
-  await page.getByRole('button', { name: 'もう一度プレイ' }).click()
+  await page.getByRole('button', { name: 'もう一度挑戦' }).click()
   await page.getByRole('button', { name: 'スタート' }).click()
   await expect(page.getByLabel('数量')).toHaveValue('2')
 })
@@ -75,8 +85,9 @@ test('英語版でも遊べる', async ({ page }) => {
   await page.getByRole('button', { name: 'Place order' }).click()
   await page.getByRole('button', { name: 'See results' }).click()
 
-  await expect(page.getByRole('heading', { name: /or so you thought/ })).toBeVisible()
-  await expect(page.getByText('$261.60')).toBeVisible()
+  await expect(page.getByText(/or so you thought/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'VIP Member' })).toBeVisible()
+  await expect(page.getByText('$261.60').first()).toBeVisible()
 })
 
 test('プレイ中に入力内容が外部へ送信されない', async ({ page }) => {
