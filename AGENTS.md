@@ -22,6 +22,7 @@
 | [docs/style-guide.md](docs/style-guide.md) | トーン、文言、ローカライズのルール |
 | [docs/architecture.md](docs/architecture.md) | 技術スタック、設計、テスト方針 |
 | [docs/roadmap.md](docs/roadmap.md) | マイルストーンと MVP の範囲 |
+| [docs/playtest/](docs/playtest/) | AI プレイテストの評価基準([rubric.md](docs/playtest/rubric.md))とレポート。実行は `/playtest <stage-id>` |
 
 ## 倫理・法務ルール(必ず守る)
 
