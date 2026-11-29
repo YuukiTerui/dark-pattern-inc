@@ -58,11 +58,11 @@ export function GameFrame({ domain, path, title, icon, children }: Props) {
     <div className="min-h-dvh bg-slate-900 md:pb-6">
       <div className="sticky top-0 z-20 bg-slate-900">
         <div className="bg-slate-950 text-slate-100">
-          <div className="mx-auto flex max-w-5xl items-center gap-3 px-3 py-2 text-sm">
+          <div className="mx-auto flex max-w-5xl items-center gap-3 px-3 py-1 text-sm">
             <span className="hidden shrink-0 font-black tracking-tight md:inline">
               Dark Pattern Inc.
             </span>
-            <span className="min-w-0 flex-1 truncate">
+            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-snug md:line-clamp-1 md:text-sm">
               <span className="mr-2 text-xs font-bold tracking-widest text-amber-400">
                 {m.mission}
               </span>
@@ -73,7 +73,7 @@ export function GameFrame({ domain, path, title, icon, children }: Props) {
             </span>
             <Link
               to={`/${locale}`}
-              className="shrink-0 rounded border border-slate-600 px-2 py-0.5 text-xs hover:bg-slate-800"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded border border-slate-600 px-2 text-xs hover:bg-slate-800"
             >
               {m.quit}
             </Link>

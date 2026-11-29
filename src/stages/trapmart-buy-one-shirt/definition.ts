@@ -1,13 +1,15 @@
 // 仕様: docs/stages/trapmart-buy-one-shirt.md
 import type { StageDefinition } from '../../engine/types'
 
+// 英語版は 100 円 = 1 ドルで表示するので、日英どちらでも自然な「90 円 / 90 セント」刻みにする。
+// Forever の月額は T シャツと違う値にする(同じだと、確認画面の合計と清算の合計が偶然一致して紛らわしい)
 export const prices = {
-  shirt: 1980,
-  secondShirt: 990,
-  insurance: 480,
-  express: 600,
-  foreverMonthly: 1980,
-  payFee: 330,
+  shirt: 1990,
+  secondShirt: 995,
+  insurance: 490,
+  express: 590,
+  foreverMonthly: 1490,
+  payFee: 290,
 } as const
 
 export type TrapId =
@@ -49,7 +51,7 @@ export const definition: StageDefinition<TrapId> = {
     {
       id: 'insurance-shame',
       kind: 'support',
-      patterns: ['confirmshaming', 'visual-interference'],
+      patterns: ['confirmshaming', 'visual-interference', 'fake-social-proof'],
       supports: 'insurance',
     },
     {
@@ -63,7 +65,7 @@ export const definition: StageDefinition<TrapId> = {
     {
       id: 'forever',
       kind: 'damage',
-      patterns: ['hidden-subscription'],
+      patterns: ['hidden-subscription', 'hard-to-cancel'],
       damage: 'money',
       // 清算では初月の請求額で見せる(年額にすると他の被害が金額に表れなくなるため)
       yen: prices.foreverMonthly,

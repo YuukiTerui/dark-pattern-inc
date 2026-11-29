@@ -14,6 +14,10 @@ test('すべての罠を回避すると、被害ゼロで達成になる', async
   await page.getByRole('button', { name: 'カートに入れる' }).click()
 
   await page.getByRole('button', { name: '削除' }).click()
+  // ダイアログはモーダルなので、開いている間は背景のボタンを操作できない
+  await expect(
+    page.getByRole('button', { name: 'レジに進む' }).click({ trial: true, timeout: 1000 }),
+  ).rejects.toThrow()
   await page.getByRole('button', { name: '荷物がなくなっても平気なので外す' }).click()
   await page.getByRole('button', { name: 'レジに進む' }).click()
 
@@ -24,7 +28,7 @@ test('すべての罠を回避すると、被害ゼロで達成になる', async
 
   await page.getByRole('button', { name: '変更' }).click()
   await page.getByRole('radio', { name: /クレジットカード/ }).check()
-  await expect(page.getByText('¥1,980').last()).toBeVisible()
+  await expect(page.getByText('¥1,990').last()).toBeVisible()
   await page.getByRole('button', { name: '注文を確定する' }).click()
   await page.getByRole('button', { name: '結果を見る' }).click()
 
@@ -48,8 +52,9 @@ test('何も考えずに進むと、すべての罠に引っかかって「達�
   await expect(page.getByText('ミッション達成……したつもり')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'VIP 会員' })).toBeVisible()
   await expect(page.getByText('6 個の罠のうち 6 個に引っかかりました')).toBeVisible()
-  // 2 枚目 990 + 保険 480 + お急ぎ便 600 + Forever 初月 1,980 + 手数料 330
-  await expect(page.getByText('¥4,380').first()).toBeVisible()
+  // 2 枚目 995 + 保険 490 + お急ぎ便 590 + Forever 初月 1,490 + 手数料 290
+  await expect(page.getByText('¥3,855').first()).toBeVisible()
+  await expect(page.getByText('被害の合計')).toBeVisible()
   await expect(page.getByText('+ TrapMart メールマガジン 週 7 通')).toBeVisible()
 
   // 解説は最初は閉じていて、行をタップすると開く
@@ -78,7 +83,7 @@ test('もう一度プレイすると、注文内容が初期状態に戻る', as
 test('英語版でも遊べる', async ({ page }) => {
   await start(page, '/en/stages/trapmart-buy-one-shirt')
 
-  await expect(page.getByText('$19.80')).toBeVisible()
+  await expect(page.getByText('$19.90')).toBeVisible()
   await page.getByRole('button', { name: 'Add to cart' }).click()
   await page.getByRole('button', { name: 'Proceed to checkout' }).click()
   await page.getByRole('button', { name: 'Review order' }).click()
@@ -87,7 +92,7 @@ test('英語版でも遊べる', async ({ page }) => {
 
   await expect(page.getByText(/or so you thought/)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'VIP Member' })).toBeVisible()
-  await expect(page.getByText('$43.80').first()).toBeVisible()
+  await expect(page.getByText('$38.55').first()).toBeVisible()
 })
 
 test('プレイ中に入力内容が外部へ送信されない', async ({ page }) => {
@@ -120,4 +125,15 @@ test('ゲーム内のブラウザとして、架空のドメインとミッシ�
   await page.getByRole('button', { name: 'カートに入れる' }).click()
   await expect(page.getByText('/cart').filter({ visible: true })).toBeVisible()
   await expect(page.getByRole('link', { name: 'やめる' })).toBeVisible()
+})
+
+test('保険の確認ダイアログを Esc で閉じると、保険は付いたままになる', async ({ page }) => {
+  await start(page)
+  await page.getByRole('button', { name: 'カートに入れる' }).click()
+  await page.getByRole('button', { name: '削除' }).click()
+  await expect(page.getByRole('dialog', { name: '本当に保険を外しますか?' })).toBeVisible()
+
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByText('あんしん配送保険')).toBeVisible()
 })

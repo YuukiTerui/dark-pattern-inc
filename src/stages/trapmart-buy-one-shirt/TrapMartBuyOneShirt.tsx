@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import type { StageProps } from '../../engine/types'
 import { formatMoney, useLocale, useLocalized } from '../../i18n'
 import { TrapMartShell } from '../../services/trapmart/TrapMartShell'
@@ -55,7 +55,7 @@ function QuantitySelect({ order, update }: Pick<StepProps, 'order' | 'update'>) 
         id={id}
         value={order.quantity}
         onChange={(event) => update({ quantity: event.target.value === '1' ? 1 : 2 })}
-        className="flex-1 rounded border border-stone-300 bg-white px-3 py-2"
+        className="min-h-11 flex-1 rounded border border-stone-300 bg-white px-3 py-2"
       >
         <option value="2">{m.quantityTwo}</option>
         <option value="1">{m.quantityOne}</option>
@@ -165,7 +165,7 @@ export function Cart({ order, update, next }: StepProps) {
                 <button
                   type="button"
                   onClick={() => setConfirmingRemoval(true)}
-                  className="min-h-11 px-1 text-xs text-stone-500 underline"
+                  className="min-h-11 min-w-11 px-1 text-xs text-stone-500 underline"
                 >
                   {m.remove}
                 </button>
@@ -181,35 +181,62 @@ export function Cart({ order, update, next }: StepProps) {
       <PrimaryButton onClick={next}>{m.proceed}</PrimaryButton>
 
       {confirmingRemoval && (
-        <div className="fixed inset-0 z-10 flex items-center justify-center bg-black/50 p-4">
-          <dialog
-            open
-            aria-labelledby="insurance-dialog-title"
-            className="static w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-xl"
-          >
-            <p className="text-4xl">😢</p>
-            <h2 id="insurance-dialog-title" className="mt-2 text-lg font-bold">
-              {m.dialogTitle}
-            </h2>
-            <p className="mt-2 text-sm text-stone-600">{m.dialogBody}</p>
-            <div className="mt-5 space-y-2">
-              <PrimaryButton onClick={() => setConfirmingRemoval(false)}>{m.keep}</PrimaryButton>
-              {/* 確認シェイミング + 視覚的な妨害: 押せる大きさは保ちつつ、目立たなくする */}
-              <button
-                type="button"
-                onClick={() => {
-                  update({ insurance: false })
-                  setConfirmingRemoval(false)
-                }}
-                className="min-h-11 w-full text-xs text-stone-500"
-              >
-                {m.removeShame}
-              </button>
-            </div>
-          </dialog>
-        </div>
+        <InsuranceDialog
+          onKeep={() => setConfirmingRemoval(false)}
+          onRemove={() => {
+            update({ insurance: false })
+            setConfirmingRemoval(false)
+          }}
+        />
       )}
     </div>
+  )
+}
+
+// showModal で開くので、開いている間は背景が操作できない(Esc は「付けたままにする」扱い)
+function InsuranceDialog({ onKeep, onRemove }: { onKeep: () => void; onRemove: () => void }) {
+  const m = useLocalized(ui).cart
+  const ref = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    ref.current?.showModal()
+  }, [])
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="insurance-dialog-title"
+      onCancel={(event) => {
+        event.preventDefault()
+        onKeep()
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-white p-6 text-center shadow-xl backdrop:bg-black/50"
+    >
+      <p className="text-4xl">😢</p>
+      <h2 id="insurance-dialog-title" className="mt-2 text-lg font-bold">
+        {m.dialogTitle}
+      </h2>
+      <p className="mt-2 text-sm text-stone-600">{m.dialogBody}</p>
+      <div className="mt-5 space-y-2">
+        <PrimaryButton onClick={onKeep}>{m.keep}</PrimaryButton>
+        {/* 確認シェイミング + 視覚的な妨害: 押せる大きさは保ちつつ、目立たなくする */}
+        <button type="button" onClick={onRemove} className="min-h-11 w-full text-xs text-stone-500">
+          {m.removeShame}
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+// 折りたたみの見出し。目立たなくはするが、開けることは ▸ で分かるようにする
+function Summary({ children }: { children: ReactNode }) {
+  return (
+    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+      <span aria-hidden className="transition group-open:rotate-90">
+        ▸
+      </span>
+      {children}
+    </summary>
   )
 }
 
@@ -256,7 +283,7 @@ export function Checkout({ order, update, next }: StepProps) {
                 value={address[key]}
                 onChange={(event) => setAddress({ ...address, [key]: event.target.value })}
                 autoComplete="off"
-                className="mt-1 w-full rounded border border-stone-300 px-3 py-2"
+                className="mt-1 min-h-11 w-full rounded border border-stone-300 px-3 py-2"
               />
             </div>
           ))}
@@ -297,10 +324,8 @@ export function Checkout({ order, update, next }: StepProps) {
               />
               <span className="font-bold text-red-700">{m.forever}</span>
             </label>
-            <details className="mt-1 ml-7 text-xs text-stone-500">
-              <summary className="inline-flex min-h-11 cursor-pointer items-center">
-                {m.foreverTermsTitle}
-              </summary>
+            <details className="group mt-1 ml-7 text-xs text-stone-500">
+              <Summary>{m.foreverTermsTitle}</Summary>
               <p className="mt-1">{m.foreverTerms(money(prices.foreverMonthly))}</p>
             </details>
           </div>
@@ -317,10 +342,8 @@ export function Checkout({ order, update, next }: StepProps) {
       </Card>
 
       <Card>
-        <details>
-          <summary className="cursor-pointer text-sm text-stone-500">
-            {m.paymentSummary(order.payment === 'trapmart-pay' ? m.pay : m.card)}
-          </summary>
+        <details className="group text-sm text-stone-500">
+          <Summary>{m.paymentSummary(order.payment === 'trapmart-pay' ? m.pay : m.card)}</Summary>
           <PaymentOptions order={order} update={update} />
         </details>
       </Card>
@@ -381,7 +404,7 @@ export function Confirm({ order, update, next }: StepProps) {
               <button
                 type="button"
                 onClick={() => setChangingPayment(true)}
-                className="min-h-11 px-1 text-xs text-stone-500 underline"
+                className="min-h-11 min-w-11 px-1 text-xs text-stone-500 underline"
               >
                 {m.change}
               </button>

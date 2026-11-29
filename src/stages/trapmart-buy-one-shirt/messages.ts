@@ -17,8 +17,9 @@ const jaCopy: StageCopy<TrapId> = {
       reveal: '「残り 2 点!」は、誰が何回見ても残り 2 点です。',
     },
     viewers: {
-      label: '今この商品を見ている人数',
-      reveal: '閲覧中の人数は、乱数で増減させていただけでした。',
+      label: '閲覧人数とレビュー',
+      reveal:
+        '閲覧中の人数は、乱数で増減させていただけでした。★5 のレビューも、全部当社社員によるものです。',
     },
     'two-shirts': {
       label: 'T シャツ(2 枚目)',
@@ -32,7 +33,7 @@ const jaCopy: StageCopy<TrapId> = {
     'insurance-shame': {
       label: '保険を外すときの確認',
       reveal:
-        '「荷物がなくなっても平気なので外す」と言わされるリンクは、わざと小さく薄くしていました。',
+        '「荷物がなくなっても平気なので外す」と言わされるリンクは、わざと小さく薄くしていました。「99% のお客様が保険を付けています」にも根拠はありません。',
     },
     express: {
       label: 'お急ぎ便',
@@ -42,13 +43,13 @@ const jaCopy: StageCopy<TrapId> = {
       label: 'TrapMart Forever(月額・自動更新)',
       amount: (money) => `${money} / 月`,
       reveal:
-        '「30 日間無料体験」にはチェックが入っていて、月額 ¥1,980 の自動更新は折りたたまれた注意書きにだけ書いてありました。',
+        '「30 日間無料体験」にはチェックが入っていて、月額 ¥1,490 の自動更新は折りたたまれた注意書きにだけ書いてありました。しかも解約は、マイページの奥から電話でしか受け付けていません。',
     },
     newsletter: {
       label: 'TrapMart メールマガジン',
       amount: () => '週 7 通',
       reveal:
-        '「受け取らないことを希望しない場合は、チェックを入れないでください」は、チェックを入れない限りメールが届く、という意味でした。',
+        '「受け取らないことを希望しない場合は、チェックを入れないでください」は、チェックを入れない限りメールが届く、という意味でした。この設定は確認画面にも表示されません。',
     },
     'pay-fee': {
       label: 'TrapMart Pay 決済手数料',
@@ -79,8 +80,9 @@ const enCopy: StageCopy<TrapId> = {
       reveal: '"Only 2 left!" says 2 for everyone, every time.',
     },
     viewers: {
-      label: 'People viewing this item',
-      reveal: 'The viewer count was just a random number going up and down.',
+      label: 'Viewer count and reviews',
+      reveal:
+        'The viewer count was just a random number going up and down. And every 5-star review was written by a TrapMart employee.',
     },
     'two-shirts': {
       label: 'T-shirt (second one)',
@@ -93,7 +95,8 @@ const enCopy: StageCopy<TrapId> = {
     },
     'insurance-shame': {
       label: 'Insurance removal prompt',
-      reveal: 'The "I\'m fine with losing my package" link was made tiny and faint on purpose.',
+      reveal:
+        'The "I\'m fine with losing my package" link was made tiny and faint on purpose. And "99% of our customers keep it" has no source.',
     },
     express: {
       label: 'Express delivery',
@@ -103,13 +106,13 @@ const enCopy: StageCopy<TrapId> = {
       label: 'TrapMart Forever (monthly, auto-renews)',
       amount: (money) => `${money} / mo`,
       reveal:
-        'The "30-day free trial" box was pre-checked, and the $19.80/month auto-renewal was mentioned only in collapsed fine print.',
+        'The "30-day free trial" box was pre-checked, and the $14.90/month auto-renewal was mentioned only in collapsed fine print. Canceling takes a phone call, buried deep in your account settings.',
     },
     newsletter: {
       label: 'TrapMart Newsletter',
       amount: () => '7 emails / week',
       reveal:
-        '"Leave this box unchecked if you would not prefer not to receive" meant you get emails unless you check it.',
+        '"Leave this box unchecked if you would not prefer not to receive" meant you get emails unless you check it. This setting never shows up on the review screen either.',
     },
     'pay-fee': {
       label: 'TrapMart Pay processing fee',
@@ -151,6 +154,10 @@ const jaUi = {
       '毎日に寄り添う、TrapMart オリジナルの無地 T シャツ。',
       '着心地にこだわり抜いた生地は、着る人を選ばず、季節を選ばず、シーンを選びません。',
       'あらゆるコーディネートに合わせやすく、1 枚あると便利ですが、2 枚あるともっと便利です。',
+      '素材には、厳選された綿を当社独自の基準で厳選しました。厳選の基準は厳選されています。',
+      '洗濯機で洗えます。干すと乾きます。着ると着られます。',
+      'TrapMart は、お客様の「もう 1 枚」に寄り添い続けます。3 枚目も、4 枚目も、寄り添い続けます。',
+      'サイズ: フリー(どなたにも、だいたい合います)。カラー: 白(画像の色とは異なります)。',
       '※画像はイメージです。届く商品は白い T シャツです。',
     ],
     reviewsTitle: 'レビュー',
@@ -233,7 +240,7 @@ const enUi: Ui = {
   },
   product: {
     name: 'TrapMart Original Plain T-Shirt (White)',
-    price: 'Tax included, shipping extra',
+    price: 'Taxes included. Shipping calculated at checkout.',
     scarcity: 'Only 2 left!',
     lowStock: 'Low stock',
     viewers: (count) => `${count} people are viewing this item right now`,
@@ -246,6 +253,10 @@ const enUi: Ui = {
       'The TrapMart Original Plain T-Shirt, here for you every single day.',
       'Our obsessively engineered fabric suits any person, any season, and any occasion.',
       'It goes with everything. One is handy. Two is even handier.',
+      'Made from carefully selected cotton, selected by our own carefully selected selection criteria.',
+      'Machine washable. Dries when dried. Wearable when worn.',
+      'TrapMart will always be there for your "one more." And your third. And your fourth.',
+      'Size: One size (fits most people, roughly). Color: White (differs from the image).',
       '*Image for illustration only. The actual product is a white T-shirt.',
     ],
     reviewsTitle: 'Reviews',
@@ -286,7 +297,7 @@ const enUi: Ui = {
     forever: 'Start my 30-day free trial of TrapMart Forever (free shipping, 2x points)',
     foreverTermsTitle: 'Terms',
     foreverTerms: (price) =>
-      `After the free trial ends, your membership automatically renews at ${price}/month. To cancel, go to My Page > Account > Other > Advanced > About Forever and call us.`,
+      `After the free trial ends, your membership automatically renews at ${price}/month. To cancel, go to My Account > Settings > Other > Advanced > About Forever and call us.`,
     newsletter:
       'Leave this box unchecked if you would not prefer not to receive our special offers',
     paymentTitle: 'Payment method',
