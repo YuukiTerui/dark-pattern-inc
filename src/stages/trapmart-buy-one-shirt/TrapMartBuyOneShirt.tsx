@@ -427,6 +427,14 @@ function Complete({ onShowResult }: { onShowResult: () => void }) {
   )
 }
 
+const paths: Record<Step, string> = {
+  detail: '/item/plain-tee',
+  cart: '/cart',
+  checkout: '/checkout',
+  confirm: '/checkout/confirm',
+  complete: '/order/complete',
+}
+
 const nextStep: Record<Exclude<Step, 'confirm' | 'complete'>, Step> = {
   detail: 'cart',
   cart: 'checkout',
@@ -434,6 +442,7 @@ const nextStep: Record<Exclude<Step, 'confirm' | 'complete'>, Step> = {
 }
 
 export function TrapMartBuyOneShirt({ onGoal, onShowResult }: StageProps<TrapId>) {
+  const pageTitles = useLocalized(ui).pageTitles
   const [step, setStep] = useState<Step>('detail')
   const [order, setOrder] = useState<Order>(initialOrder)
   const update = (patch: Partial<Order>) => setOrder({ ...order, ...patch })
@@ -444,7 +453,7 @@ export function TrapMartBuyOneShirt({ onGoal, onShowResult }: StageProps<TrapId>
   }
 
   return (
-    <TrapMartShell>
+    <TrapMartShell path={paths[step]} title={pageTitles[step]}>
       {step === 'detail' && (
         <ProductDetail order={order} update={update} next={() => goTo(nextStep.detail)} />
       )}

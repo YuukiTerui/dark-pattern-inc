@@ -15,6 +15,11 @@ export const en: Messages = {
     start: 'Start',
     privacyNote: 'The forms here are fake. Nothing you enter is sent or stored anywhere.',
   },
+  frame: {
+    mission: 'Mission',
+    quit: 'Quit',
+    fictional: 'Fictional site',
+  },
   result: {
     achieved: 'Mission accomplished',
     pseudo: 'Mission accomplished... or so you thought',

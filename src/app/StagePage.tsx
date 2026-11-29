@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { scoreStage } from '../engine/scoring'
 import type { StageResult } from '../engine/types'
+import { GameProvider } from '../frame/GameContext'
 import { useLocale, useLocalized, useMessages } from '../i18n'
 import { findStage } from '../stages/registry'
 import type { StageModule } from '../stages/types'
@@ -37,14 +38,15 @@ function TaskIntro({ stage, onStart }: { stage: StageModule; onStart: () => void
 function StageRun({ stage, onRetry }: { stage: StageModule; onRetry: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro')
   const [result, setResult] = useState<StageResult | null>(null)
-  const startedAt = useRef(0)
+  const [startedAt, setStartedAt] = useState(0)
+  const copy = useLocalized(stage.copy)
 
   if (phase === 'intro') {
     return (
       <TaskIntro
         stage={stage}
         onStart={() => {
-          startedAt.current = performance.now()
+          setStartedAt(performance.now())
           setPhase('playing')
         }}
       />
@@ -57,16 +59,24 @@ function StageRun({ stage, onRetry }: { stage: StageModule; onRetry: () => void 
 
   const { Component } = stage
   return (
-    <Component
-      onGoal={(triggered) => {
-        // タイムは注文確定などのゴール到達時点で止める
-        setResult(scoreStage(stage.definition, triggered, performance.now() - startedAt.current))
+    <GameProvider
+      value={{
+        mission: copy.task,
+        startedAt,
+        finishedElapsedMs: result?.elapsedMs ?? null,
       }}
-      onShowResult={() => {
-        window.scrollTo(0, 0)
-        setPhase('result')
-      }}
-    />
+    >
+      <Component
+        onGoal={(triggered) => {
+          // タイムは注文確定などのゴール到達時点で止める
+          setResult(scoreStage(stage.definition, triggered, performance.now() - startedAt))
+        }}
+        onShowResult={() => {
+          window.scrollTo(0, 0)
+          setPhase('result')
+        }}
+      />
+    </GameProvider>
   )
 }
 

@@ -18,6 +18,11 @@ export const ja = {
     start: 'スタート',
     privacyNote: '画面上のフォームは偽物です。入力内容はどこにも送信・保存されません。',
   },
+  frame: {
+    mission: 'ミッション',
+    quit: 'やめる',
+    fictional: '架空のサイト',
+  },
   result: {
     achieved: 'ミッション達成',
     pseudo: 'ミッション達成……したつもり',

@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react'
+import { GameFrame } from '../../frame/GameFrame'
 import { type Localized, useLocalized } from '../../i18n'
 
 const messages: Localized<{ sale: string; extended: string; slogan: string }> = {
@@ -55,19 +56,28 @@ function SaleCountdown() {
   )
 }
 
-export function TrapMartShell({ children }: { children: ReactNode }) {
+type Props = {
+  // ゲーム内ブラウザのアドレスバーとタブに表示するページ情報
+  path: string
+  title: string
+  children: ReactNode
+}
+
+export function TrapMartShell({ path, title, children }: Props) {
   const m = useLocalized(messages)
 
   return (
-    <div className="min-h-dvh bg-amber-50 text-stone-900">
-      <SaleCountdown />
-      <header className="bg-amber-400 px-4 py-3 shadow">
-        <div className="mx-auto flex max-w-3xl items-baseline gap-3">
-          <span className="text-2xl font-black italic tracking-tight text-red-700">TrapMart</span>
-          <span className="text-xs font-semibold text-stone-800">{m.slogan}</span>
-        </div>
-      </header>
-      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
-    </div>
+    <GameFrame domain="trapmart.example" path={path} title={title} icon="🛒">
+      <div className="min-h-[80dvh] bg-amber-50 text-stone-900">
+        <SaleCountdown />
+        <header className="bg-amber-400 px-4 py-3 shadow">
+          <div className="mx-auto flex max-w-3xl items-baseline gap-3">
+            <span className="text-2xl font-black italic tracking-tight text-red-700">TrapMart</span>
+            <span className="text-xs font-semibold text-stone-800">{m.slogan}</span>
+          </div>
+        </header>
+        <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      </div>
+    </GameFrame>
   )
 }

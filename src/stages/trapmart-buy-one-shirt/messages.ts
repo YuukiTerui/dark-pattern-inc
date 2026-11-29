@@ -129,6 +129,13 @@ const enCopy: StageCopy<TrapId> = {
 export const copy: Localized<StageCopy<TrapId>> = { ja: jaCopy, en: enCopy }
 
 const jaUi = {
+  pageTitles: {
+    detail: 'TrapMart オリジナル 無地 T シャツ(白) | TrapMart',
+    cart: 'ショッピングカート | TrapMart',
+    checkout: 'お届け・お支払い | TrapMart',
+    confirm: 'ご注文内容の確認 | TrapMart',
+    complete: 'ご注文完了 | TrapMart',
+  },
   product: {
     name: 'TrapMart オリジナル 無地 T シャツ(白)',
     price: '税込・送料別',
@@ -217,6 +224,13 @@ const jaUi = {
 type Ui = typeof jaUi
 
 const enUi: Ui = {
+  pageTitles: {
+    detail: 'TrapMart Original Plain T-Shirt (White) | TrapMart',
+    cart: 'Shopping Cart | TrapMart',
+    checkout: 'Shipping & Payment | TrapMart',
+    confirm: 'Review your order | TrapMart',
+    complete: 'Order complete | TrapMart',
+  },
   product: {
     name: 'TrapMart Original Plain T-Shirt (White)',
     price: 'Tax included, shipping extra',

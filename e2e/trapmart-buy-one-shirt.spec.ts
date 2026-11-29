@@ -96,3 +96,17 @@ test('プレイ中に入力内容が外部へ送信されない', async ({ page 
   expect(requests.filter((request) => !request.url.startsWith(origin))).toEqual([])
   expect(requests.filter((request) => request.method !== 'GET')).toEqual([])
 })
+
+test('ゲーム内のブラウザとして、架空のドメインとミッションが常に表示される', async ({ page }) => {
+  await start(page)
+
+  await expect(page.getByText('架空のサイト').filter({ visible: true })).toBeVisible()
+  await expect(
+    page.getByText('T シャツを 1 枚だけ買ってください。余計なものは要りません。'),
+  ).toBeVisible()
+  await expect(page.getByText('/item/plain-tee').filter({ visible: true })).toBeVisible()
+
+  await page.getByRole('button', { name: 'カートに入れる' }).click()
+  await expect(page.getByText('/cart').filter({ visible: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'やめる' })).toBeVisible()
+})
