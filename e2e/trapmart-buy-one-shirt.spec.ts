@@ -48,8 +48,8 @@ test('何も考えずに進むと、すべての罠に引っかかって「達�
   await expect(page.getByText('ミッション達成……したつもり')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'VIP 会員' })).toBeVisible()
   await expect(page.getByText('6 個の罠のうち 6 個に引っかかりました')).toBeVisible()
-  // 2 枚目 990 + 保険 480 + お急ぎ便 600 + Forever 年額 23,760 + 手数料 330
-  await expect(page.getByText('¥26,160').first()).toBeVisible()
+  // 2 枚目 990 + 保険 480 + お急ぎ便 600 + Forever 初月 1,980 + 手数料 330
+  await expect(page.getByText('¥4,380').first()).toBeVisible()
   await expect(page.getByText('+ TrapMart メールマガジン 週 7 通')).toBeVisible()
 
   // 解説は最初は閉じていて、行をタップすると開く
@@ -87,7 +87,7 @@ test('英語版でも遊べる', async ({ page }) => {
 
   await expect(page.getByText(/or so you thought/)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'VIP Member' })).toBeVisible()
-  await expect(page.getByText('$261.60').first()).toBeVisible()
+  await expect(page.getByText('$43.80').first()).toBeVisible()
 })
 
 test('プレイ中に入力内容が外部へ送信されない', async ({ page }) => {

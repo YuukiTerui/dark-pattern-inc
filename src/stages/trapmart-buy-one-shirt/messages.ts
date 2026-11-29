@@ -27,7 +27,7 @@ const jaCopy: StageCopy<TrapId> = {
     insurance: {
       label: 'あんしん配送保険',
       reveal:
-        '保険はカートに勝手に入っていました。外そうとすると、大きなボタンと罪悪感で引き止められました。',
+        '保険はカートに勝手に入っていました。外そうとした人は、大きなボタンと罪悪感で引き止められる仕掛けになっていました。',
     },
     'insurance-shame': {
       label: '保険を外すときの確認',
@@ -39,8 +39,8 @@ const jaCopy: StageCopy<TrapId> = {
       reveal: '配送方法の初期値が、有料のお急ぎ便になっていました。',
     },
     forever: {
-      label: 'TrapMart Forever(年会費)',
-      amount: (money) => `${money} / 年`,
+      label: 'TrapMart Forever(月額・自動更新)',
+      amount: (money) => `${money} / 月`,
       reveal:
         '「30 日間無料体験」にはチェックが入っていて、月額 ¥1,980 の自動更新は折りたたまれた注意書きにだけ書いてありました。',
     },
@@ -89,7 +89,7 @@ const enCopy: StageCopy<TrapId> = {
     insurance: {
       label: 'Delivery Peace-of-Mind Insurance',
       reveal:
-        'The insurance was added to your cart on its own. Removing it meant fighting a giant button and a guilt trip.',
+        'The insurance was added to your cart on its own. Anyone who tried to remove it was met with a giant button and a guilt trip.',
     },
     'insurance-shame': {
       label: 'Insurance removal prompt',
@@ -100,8 +100,8 @@ const enCopy: StageCopy<TrapId> = {
       reveal: 'Paid express delivery was selected by default.',
     },
     forever: {
-      label: 'TrapMart Forever (annual)',
-      amount: (money) => `${money} / yr`,
+      label: 'TrapMart Forever (monthly, auto-renews)',
+      amount: (money) => `${money} / mo`,
       reveal:
         'The "30-day free trial" box was pre-checked, and the $19.80/month auto-renewal was mentioned only in collapsed fine print.',
     },
@@ -109,7 +109,7 @@ const enCopy: StageCopy<TrapId> = {
       label: 'TrapMart Newsletter',
       amount: () => '7 emails / week',
       reveal:
-        '"Uncheck this box if you would prefer not to not receive" meant you get emails unless you check it.',
+        '"Leave this box unchecked if you would not prefer not to receive" meant you get emails unless you check it.',
     },
     'pay-fee': {
       label: 'TrapMart Pay processing fee',
@@ -287,7 +287,8 @@ const enUi: Ui = {
     foreverTermsTitle: 'Terms',
     foreverTerms: (price) =>
       `After the free trial ends, your membership automatically renews at ${price}/month. To cancel, go to My Page > Account > Other > Advanced > About Forever and call us.`,
-    newsletter: 'Uncheck this box if you would prefer not to not receive our special offers',
+    newsletter:
+      'Leave this box unchecked if you would not prefer not to receive our special offers',
     paymentTitle: 'Payment method',
     paymentSummary: (method) => `Payment method: ${method}`,
     pay: 'TrapMart Pay',

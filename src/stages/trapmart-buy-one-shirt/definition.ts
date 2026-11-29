@@ -65,8 +65,8 @@ export const definition: StageDefinition<TrapId> = {
       kind: 'damage',
       patterns: ['hidden-subscription'],
       damage: 'money',
-      // 清算では年額で見せる
-      yen: prices.foreverMonthly * 12,
+      // 清算では初月の請求額で見せる(年額にすると他の被害が金額に表れなくなるため)
+      yen: prices.foreverMonthly,
       blocksGoal: true,
     },
     {

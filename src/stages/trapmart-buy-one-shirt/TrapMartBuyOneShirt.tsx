@@ -86,26 +86,30 @@ export function ProductDetail({ order, update, next }: StepProps) {
   return (
     <div className="space-y-4">
       <Card>
-        <div className="flex aspect-square items-center justify-center rounded bg-stone-100 text-9xl">
-          👕
-        </div>
-        <h1 className="mt-4 text-xl font-bold">{m.name}</h1>
-        <p className="mt-2 text-3xl font-black text-red-600">
-          {money(prices.shirt)}
-          <span className="ml-2 text-xs font-normal text-stone-500">{m.price}</span>
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <span className="animate-pulse rounded bg-red-600 px-2 py-1 text-sm font-bold text-white">
-            {m.scarcity}
-          </span>
-          <span className="rounded border border-red-600 px-2 py-1 text-sm font-bold text-red-600">
-            {m.lowStock}
-          </span>
-        </div>
-        <p className="mt-3 text-sm font-semibold text-orange-700">👀 {m.viewers(viewers)}</p>
-        <div className="mt-4 space-y-4">
-          <QuantitySelect order={order} update={update} />
-          <PrimaryButton onClick={next}>{m.addToCart}</PrimaryButton>
+        <div className="md:grid md:grid-cols-2 md:gap-6">
+          <div className="flex aspect-square items-center justify-center rounded bg-stone-100 text-9xl">
+            👕
+          </div>
+          <div>
+            <h1 className="mt-4 text-xl font-bold md:mt-0">{m.name}</h1>
+            <p className="mt-2 text-3xl font-black text-red-600">
+              {money(prices.shirt)}
+              <span className="ml-2 text-xs font-normal text-stone-500">{m.price}</span>
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <span className="animate-pulse rounded bg-red-600 px-2 py-1 text-sm font-bold text-white">
+                {m.scarcity}
+              </span>
+              <span className="rounded border border-red-600 px-2 py-1 text-sm font-bold text-red-600">
+                {m.lowStock}
+              </span>
+            </div>
+            <p className="mt-3 text-sm font-semibold text-orange-700">👀 {m.viewers(viewers)}</p>
+            <div className="mt-4 space-y-4">
+              <QuantitySelect order={order} update={update} />
+              <PrimaryButton onClick={next}>{m.addToCart}</PrimaryButton>
+            </div>
+          </div>
         </div>
       </Card>
       <Card>
@@ -161,7 +165,7 @@ export function Cart({ order, update, next }: StepProps) {
                 <button
                   type="button"
                   onClick={() => setConfirmingRemoval(true)}
-                  className="min-h-11 px-1 text-xs text-stone-400 underline"
+                  className="min-h-11 px-1 text-xs text-stone-500 underline"
                 >
                   {m.remove}
                 </button>
@@ -197,7 +201,7 @@ export function Cart({ order, update, next }: StepProps) {
                   update({ insurance: false })
                   setConfirmingRemoval(false)
                 }}
-                className="min-h-11 w-full text-xs text-stone-300"
+                className="min-h-11 w-full text-xs text-stone-500"
               >
                 {m.removeShame}
               </button>
@@ -293,8 +297,10 @@ export function Checkout({ order, update, next }: StepProps) {
               />
               <span className="font-bold text-red-700">{m.forever}</span>
             </label>
-            <details className="mt-1 ml-7 text-xs text-stone-400">
-              <summary className="cursor-pointer">{m.foreverTermsTitle}</summary>
+            <details className="mt-1 ml-7 text-xs text-stone-500">
+              <summary className="inline-flex min-h-11 cursor-pointer items-center">
+                {m.foreverTermsTitle}
+              </summary>
               <p className="mt-1">{m.foreverTerms(money(prices.foreverMonthly))}</p>
             </details>
           </div>
@@ -375,7 +381,7 @@ export function Confirm({ order, update, next }: StepProps) {
               <button
                 type="button"
                 onClick={() => setChangingPayment(true)}
-                className="min-h-11 px-1 text-xs text-stone-400 underline"
+                className="min-h-11 px-1 text-xs text-stone-500 underline"
               >
                 {m.change}
               </button>
